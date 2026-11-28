@@ -7,8 +7,9 @@ import uuid
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from inngest.experimental import ai
-from .data_loader import embed_text, load_and_chunk_pdf
-from .vector_db import QdrantStorage
+from rag_ai_agents.data_loader import embed_text, load_and_chunk_pdf
+from rag_ai_agents.vector_db import QdrantStorage
+from rag_ai_agents.custom_types import RAGChunckAndSrc, RAGQueryResult, RAGSearchResult, RAGUpsertResult
 
 load_dotenv() # Load environment variables
 
@@ -28,8 +29,29 @@ inngest_client = inngest.Inngest(
 
 # Async functions are needed for inngest to allow server to stay responsive while waiting for I/O
 # this event is needed for an await on something that is asynchronous 
-async def rag_ingest_pdf(context: inngest.Context): 
-    return {"hello": "world"}
+async def rag_ingest_pdf(ctx: inngest.Context):
+    """Steps to load and add to the vector DB"""
+    def _load(ctx: inngest.Context) -> RAGChunckAndSrc:
+        pdf_path = ctx.event.data["pdf_path"]
+        source_id = ctx.event.data.get("source_id", pdf_path)
+        chunks = load_and_chunk_pdf(pdf_path)
+
+        return RAGChunckAndSrc(chunks=chunks, source_id=source_id)
+
+    def _upsert(chunks_and_src: RAGChunckAndSrc) -> RAGUpsertResult:
+        chunks = chunks_and_src.chunks
+        source_id = chunks_and_src.source_id
+        vecs = embed_text(chunks)
+        ids = [str(uuid.uuid5(uuid.NAMESPACE_URL, f"{source_id}:{i}")) for i in range(len(chunks))]
+        payloads = [{"source": source_id, "text": chunks[i]} for i in range(len(chunks))]
+        QdrantStorage().upsert(ids, vecs, payloads)
+
+        return RAGUpsertResult(ingested=len(chunks))
+
+    chunks_and_src = await ctx.step.run("load-and-chunk", lambda: _load(ctx), output_type=RAGChunckAndSrc)
+    ingested = await ctx.step.run("embed-and-upsert", lambda: _upsert(chunks_and_src), output_type=RAGUpsertResult)
+
+    return ingested.model_dump()
 
 # Create Fast API web app
 app = FastAPI()

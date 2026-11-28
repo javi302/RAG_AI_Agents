@@ -37,4 +37,4 @@ def embed_text(texts: list[str]) -> list[list[float]]:
         input=texts
     )
 
-    return [item.embeddings for item in response.data]
+    return [item.embedding for item in response.data]
