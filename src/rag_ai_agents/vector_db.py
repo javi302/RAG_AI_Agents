@@ -35,7 +35,7 @@ class QdrantStorage:
         # Called once user query is entered
         res = self.client.query_points(
             collection_name=self.collection,
-            query_vector=query_vector,
+            query=query_vector,
             with_payload=True,
             limit=top_k
         ).points
@@ -53,4 +53,4 @@ class QdrantStorage:
                 contexts.append(text)
                 sources.add(source)
 
-        return {"contents": contexts, "sources": list(sources)}
+        return {"contexts": contexts, "sources": list(sources)}
