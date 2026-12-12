@@ -52,5 +52,6 @@ class QdrantStorage:
             if text: # Skip empty chunks
                 contexts.append(text)
                 sources.add(source)
-
-        return {"contexts": contexts, "sources": list(sources)}
+        
+        top_score = res[0].score if res else 0.0 # Score of the query
+        return {"contexts": contexts, "sources": list(sources), "top_score": top_score}

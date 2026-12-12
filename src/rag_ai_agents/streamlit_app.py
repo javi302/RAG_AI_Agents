@@ -11,7 +11,7 @@ import requests
 load_dotenv()
 
 # Streamlit command app
-st.set_page_config(page_title="RAG Ingest PDF", page_icon="📄", layout="centered")
+st.set_page_config(page_title="RAG Ingest PDF", page_icon="📊", layout="centered")
 
 # Run once, then return the same object in every rerun
 @st.cache_resource

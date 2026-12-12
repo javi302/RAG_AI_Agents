@@ -1,8 +1,10 @@
 import datetime
+import ddgs
 import inngest
 import inngest.fast_api # Adapter that connects inngest to a FastAPI app
 import logging
 import os
+import requests
 import uuid
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -12,6 +14,8 @@ from rag_ai_agents.vector_db import QdrantStorage
 from rag_ai_agents.custom_types import RAGChunckAndSrc, RAGQueryResult, RAGSearchResult, RAGUpsertResult
 
 load_dotenv() # Load environment variables
+
+url = 
 
 # Create the inngest client that serves as the hub for the app
 inngest_client = inngest.Inngest(
@@ -99,6 +103,11 @@ async def rag_query_pdf_ai(ctx: inngest.Context):
 
     answer = res["choices"][0]["message"]["content"].strip()
     return {"answer": answer, "sources": found.sources, "num_contexts": len(found.contexts)}
+
+# @inngest_client.create_function(
+#     fn_id="Query Duck-Duck-Go",
+#     trigger=inngest.TriggerEvent(event="")
+# )
 
 # Create Fast API web app
 app = FastAPI()
