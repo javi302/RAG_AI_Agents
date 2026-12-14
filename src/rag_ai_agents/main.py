@@ -1,5 +1,5 @@
 import datetime
-import ddgs
+from ddgs import DDGS
 import inngest
 import inngest.fast_api # Adapter that connects inngest to a FastAPI app
 import logging
@@ -15,7 +15,8 @@ from rag_ai_agents.custom_types import RAGChunckAndSrc, RAGQueryResult, RAGSearc
 
 load_dotenv() # Load environment variables
 
-url = 
+web_url = "https://electronics.stackexchange.com/"
+web_search = DDGS(web_url, max_results=5)
 
 # Create the inngest client that serves as the hub for the app
 inngest_client = inngest.Inngest(

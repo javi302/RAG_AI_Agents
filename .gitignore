@@ -4,8 +4,6 @@
 src/rag_ai_agents/package-lock.json
 src/rag_ai_agents/package.json
 src/rag_ai_agents/node_modules/
-src/rag_ai_agents/__pycache__/
+src/rag_ai_agents/__pycache__
 src/rag_ai_agents/qdrant_storage/collections/
 src/rag_ai_agents/uploads/
-src/rag_ai_agents/__pycache__/main.cpython-312.pyc
-src/rag_ai_agents/__pycache__/vector_db.cpython-312.pyc
