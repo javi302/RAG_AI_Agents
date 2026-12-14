@@ -1,5 +1,5 @@
 To run the app in developer mode, run the folllowing commands in seperate terminals:
-    - uv run uvicorn main:app # Start FastAPI backend server on 127.0.0.1:8000
-    - npx inngest-cli@latest dev -u http://127.0.0.1:8000/api/inngest --no-discovery # Start the local Inngest server on port 8000
-    - docker start qdrant-RAG-DB # Start the existing Docker database (name can be arbitrary)
-    - uv run streamlit run streamlit_app.py # Streamlit command to launch web interface UI to chat with RAG pipeline
+    1. uv run uvicorn main:app # Start FastAPI backend server on 127.0.0.1:8000
+    2. npx inngest-cli@latest dev -u http://127.0.0.1:8000/api/inngest --no-discovery # Start the local Inngest server on port 8000
+    3. docker start qdrant-RAG-DB # Start the existing Docker database, name can be arbitrary just ensure names at command match 
+    4. uv run streamlit run streamlit_app.py # Streamlit command to launch web interface UI to chat with RAG pipeline
